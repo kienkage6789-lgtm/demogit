@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ragnalok Headless Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="glow-orb" id="orb-1"></div>
+  <div class="glow-orb" id="orb-2"></div>
+
+  <header class="app-header">
+    <div class="header-logo">
+      <span class="logo-icon">🛸</span>
+      <div class="logo-text">
+        <h1>RAGNALOK</h1>
+        <p>Headless Manager Dashboard</p>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="btn-add-account">
+      <span class="btn-icon">＋</span> Thêm Tài Khoản
+    </button>
+  </header>
+
+  <main class="app-main">
+    <div class="no-accounts" id="no-accounts-msg">
+      <div class="no-accounts-icon">🎮</div>
+      <h2>Chưa có tài khoản nào được quản lý</h2>
+      <p>Hãy thêm tài khoản game bằng Line UID và Session Token để bắt đầu tự động hóa.</p>
+      <button class="btn btn-primary" id="btn-add-account-placeholder">Thêm Tài Khoản Ngay</button>
+    </div>
+
+    <div class="accounts-grid" id="accounts-grid">
+      <!-- Account cards will be dynamically rendered here -->
+    </div>
+  </main>
+
+  <!-- Modal Add Account -->
+  <div class="modal-backdrop" id="add-account-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Thêm Tài Khoản Ragnalok</h2>
+        <button class="modal-close" id="modal-close-btn">&times;</button>
+      </div>
+      <form id="add-account-form">
+        <div class="form-group">
+          <label for="acc-name">Tên Gợi Nhớ (Ví dụ: Acc Chính, Clone 1...)</label>
+          <input type="text" id="acc-name" placeholder="Nhập tên gợi nhớ..." required>
+        </div>
+        <div class="form-group">
+          <label for="acc-uid">Line UID</label>
+          <input type="text" id="acc-uid" placeholder="google_105050267352020975983" required>
+        </div>
+        <div class="form-group">
+          <label for="acc-token">Session Token</label>
+          <input type="text" id="acc-token" placeholder="8e84112898e0b58763f9f6cf9dbe447c" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="modal-cancel-btn">Hủy Bỏ</button>
+          <button type="submit" class="btn btn-primary" id="modal-submit-btn">
+            <span class="spinner" id="submit-spinner"></span> Xác Nhận Thêm
+          </button>
+        </div>
+        <div class="error-msg" id="modal-error"></div>
+
+        <!-- Bookmarklet Helper -->
+        <div class="bookmarklet-helper" style="margin-top: 15px; padding: 12px; background: rgba(124, 58, 237, 0.08); border: 1px dashed rgba(124, 58, 237, 0.25); border-radius: 10px; font-size: 0.8rem; color: #cbd5e1;">
+          <strong style="color: #c084fc; display: block; margin-bottom: 4px;">💡 Lấy nhanh UID & Token (Bookmarklet):</strong>
+          Kéo liên kết màu tím này thả vào thanh Dấu trang (Bookmark Bar) của bạn:
+          <div style="text-align: center; margin: 10px 0;">
+            <a href='javascript:(function(){const uid=localStorage.getItem("line_uid")||"Chưa đăng nhập";const tok=localStorage.getItem("session_token")||"Chưa đăng nhập";const temp=document.createElement("textarea");temp.value=`UID: ${uid}\nToken: ${tok}`;document.body.appendChild(temp);temp.select();document.execCommand("copy");document.body.removeChild(temp);alert(`Đã tự động SAO CHÉP vào bộ nhớ tạm:\n\nUID: ${uid}\nToken: ${tok}`);})();' 
+               style="display: inline-block; padding: 6px 12px; background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; cursor: grab; font-size: 0.8rem; box-shadow: 0 2px 8px rgba(124,58,237,0.4);"
+               onclick="event.preventDefault(); alert('Hãy kéo giữ nút này rồi thả lên thanh Dấu trang (Bookmark bar) của trình duyệt. Không bấm trực tiếp vào đây!');">
+               👉 Lấy Token Ragnalok 👈
+            </a>
+          </div>
+          <span style="font-size: 0.75rem; color: #9ca3af; display: block; line-height: 1.3;">
+            Sau khi lưu Bookmarklet, bạn chỉ cần đăng nhập game, bấm vào Bookmark đó trên thanh dấu trang. UID & Token sẽ tự động được sao chép để dán vào đây!
+          </span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Edit Account -->
+  <div class="modal-backdrop" id="edit-account-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Cập Nhật Tài Khoản</h2>
+        <button class="modal-close" id="edit-modal-close-btn">&times;</button>
+      </div>
+      <form id="edit-account-form">
+        <input type="hidden" id="edit-acc-uid">
+        <div class="form-group">
+          <label for="edit-acc-name">Tên Gợi Nhớ (Ví dụ: Acc Chính, Clone 1...)</label>
+          <input type="text" id="edit-acc-name" placeholder="Nhập tên gợi nhớ..." required>
+        </div>
+        <div class="form-group">
+          <label for="edit-acc-token">Session Token Mới (Để trống nếu giữ nguyên)</label>
+          <input type="text" id="edit-acc-token" placeholder="Nhập session token mới...">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="edit-modal-cancel-btn">Hủy Bỏ</button>
+          <button type="submit" class="btn btn-primary" id="edit-modal-submit-btn">
+            <span class="spinner" id="edit-submit-spinner"></span> Lưu Thay Đổi
+          </button>
+        </div>
+        <div class="error-msg" id="edit-modal-error"></div>
+
+        <!-- Bookmarklet Helper -->
+        <div class="bookmarklet-helper" style="margin-top: 15px; padding: 12px; background: rgba(124, 58, 237, 0.08); border: 1px dashed rgba(124, 58, 237, 0.25); border-radius: 10px; font-size: 0.8rem; color: #cbd5e1;">
+          <strong style="color: #c084fc; display: block; margin-bottom: 4px;">💡 Lấy nhanh UID & Token (Bookmarklet):</strong>
+          Kéo liên kết màu tím này thả vào thanh Dấu trang (Bookmark Bar) của bạn:
+          <div style="text-align: center; margin: 10px 0;">
+            <a href='javascript:(function(){const uid=localStorage.getItem("line_uid")||"Chưa đăng nhập";const tok=localStorage.getItem("session_token")||"Chưa đăng nhập";const temp=document.createElement("textarea");temp.value=`UID: ${uid}\nToken: ${tok}`;document.body.appendChild(temp);temp.select();document.execCommand("copy");document.body.removeChild(temp);alert(`Đã tự động SAO CHÉP vào bộ nhớ tạm:\n\nUID: ${uid}\nToken: ${tok}`);})();' 
+               style="display: inline-block; padding: 6px 12px; background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; cursor: grab; font-size: 0.8rem; box-shadow: 0 2px 8px rgba(124,58,237,0.4);"
+               onclick="event.preventDefault(); alert('Hãy kéo giữ nút này rồi thả lên thanh Dấu trang (Bookmark bar) của trình duyệt. Không bấm trực tiếp vào đây!');">
+               👉 Lấy Token Ragnalok 👈
+            </a>
+          </div>
+          <span style="font-size: 0.75rem; color: #9ca3af; display: block; line-height: 1.3;">
+            Sau khi lưu Bookmarklet, bạn chỉ cần đăng nhập game, bấm vào Bookmark đó trên thanh dấu trang. UID & Token sẽ tự động được sao chép để dán vào đây!
+          </span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+[
+  {
+    "name": "Kiên",
+    "line_uid": "google_105050267352020975983",
+    "session_token": "bafcb909f9b059f70bddf1f5ddc64965",
+    "settings": {
+      "bot": false,
+      "lock_pos": 0,
+      "explore_radius": 300,
+      "explore_cx": 1125,
+      "explore_cy": 1125,
+      "auto_potion_threshold": 50,
+      "lang": "vi",
+      "autoStats": false,
+      "statsPriority": [
+        "str",
+        "agi",
+        "vit",
+        "intel",
+        "dex",
+        "luk"
+      ],
+      "autoGear": false,
+      "autoSkills": false,
+      "skillsPriority": [
+        "crit_shot",
+        "tough_body",
+        "hp_regen",
+        "armor_up",
+        "knife_atk"
+      ],
+      "autoCompanion": false,
+      "autoMines": false,
+      "defaultOre": "stone",
+      "autoMap": false,
+      "autoZone": false,
+      "targetMap": 1,
+      "targetZone": 2,
+      "autoMVP": true
+    }
+  },
+  {
+    "name": "Kiên",
+    "line_uid": "google_103185435231211551788",
+    "session_token": "3d8672a0e57a6c0af72b48ee81da9be5",
+    "settings": {
+      "bot": true,
+      "lock_pos": false,
+      "explore_radius": 300,
+      "explore_cx": 1125,
+      "explore_cy": 1125,
+      "auto_potion_threshold": 50,
+      "lang": "vi",
+      "autoStats": false,
+      "statsPriority": [
+        "str",
+        "agi",
+        "vit",
+        "intel",
+        "dex",
+        "luk"
+      ],
+      "autoGear": false,
+      "autoSkills": false,
+      "skillsPriority": [
+        "crit_shot",
+        "tough_body",
+        "hp_regen",
+        "armor_up",
+        "knife_atk"
+      ],
+      "autoCompanion": false,
+      "autoMines": false,
+      "defaultOre": "stone",
+      "autoMap": false,
+      "targetMap": 2,
+      "autoZone": true,
+      "targetZone": 0,
+      "autoMVP": true,
+      "autoArena": false
+    }
+  },
+  {
+    "name": "Kien",
+    "line_uid": "google_102946172869647918563",
+    "session_token": "9022777be91f49b849e5be9fa1f5de3a",
+    "settings": {
+      "bot": true,
+      "lock_pos": 0,
+      "explore_radius": 300,
+      "explore_cx": 1125,
+      "explore_cy": 1125,
+      "auto_potion_threshold": 50,
+      "lang": "vi",
+      "autoStats": false,
+      "statsPriority": [
+        "str",
+        "agi",
+        "vit",
+        "intel",
+        "dex",
+        "luk"
+      ],
+      "autoGear": false,
+      "autoSkills": false,
+      "skillsPriority": [
+        "crit_shot",
+        "tough_body",
+        "hp_regen",
+        "armor_up",
+        "knife_atk"
+      ],
+      "autoCompanion": false,
+      "autoMines": false,
+      "defaultOre": "stone",
+      "autoMap": false,
+      "targetMap": 2,
+      "autoZone": false,
+      "targetZone": 0,
+      "autoMVP": true,
+      "autoArena": false
+    }
+  }
+]
